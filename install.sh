@@ -3,7 +3,7 @@ set -eu
 cd "$(dirname "$0")"
 target="$HOME/.local/share/linea"
 mkdir -p "$target" "$HOME/.local/share/applications" "$HOME/.local/bin"
-cp -r src/{web,main.cjs,preload.cjs,linea,linea.png} "$target/"
+cp -r src/{web,main.cjs,folders.cjs,preload.cjs,linea,linea.png} "$target/"
 for module in workspace.js drafts.js live.js marked.min.js purify.min.js webdav.js;do
   if [ ! -e "src/web/$module" ];then rm -f -- "$target/web/$module";fi
 done

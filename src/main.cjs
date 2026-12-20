@@ -26,13 +26,10 @@ app.setPath("userData", p.join(app.getPath("appData"), "linea-notes"));
 const settings = p.join(app.getPath("userData"), "folders.json"),
   def = p.join(app.getPath("documents"), "Linea");
 fs.mkdirSync(def, { recursive: true });
-let roots = [def],
+let roots = require("./folders.cjs").loadFolders(settings, def),
   win,
   versions = new Map(),
   dirs = [];
-if (fs.existsSync(settings))
-  roots = JSON.parse(fs.readFileSync(settings)).filter((d) => fs.existsSync(d));
-if (!roots.includes(def)) roots.push(def);
 if (!app.requestSingleInstanceLock()) {
   app.quit();
   process.exit(0);
@@ -199,7 +196,8 @@ app.whenReady().then(() => {
         let f = file(n),
           a = +u.searchParams.get("a"),
           len = +u.searchParams.get("n");
-        if (a < 0 || len < 0 || len > fs.statSync(f).size) throw Error();
+        if (!Number.isSafeInteger(a) || !Number.isSafeInteger(len) ||
+            a < 0 || len < 0 || a + len > fs.statSync(f).size) throw Error();
         if (!len) return new Response("");
         return new Response(
           require("stream").Readable.toWeb(
