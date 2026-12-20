@@ -1,0 +1,6 @@
+#!/bin/sh
+cd "$(dirname "$(readlink -f "$0")")"
+for b in electron43 electron electron39; do
+ if command -v "$b" >/dev/null; then exec "$b" ./main.cjs "$@"; fi
+done
+echo "Установите Electron"

@@ -1,0 +1,476 @@
+.leaf {
+  position: absolute;
+  top: 0;
+  transform-origin: top left;
+  background: #fffef9;
+  overflow: hidden;
+}
+.leafScan,
+.leafWords,
+.leafMarks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.leafWords {
+  user-select: text;
+  -webkit-user-select: text;
+}
+.leafWords span {
+  position: absolute;
+  line-height: 1;
+  white-space: pre;
+  color: transparent;
+  transform-origin: left top;
+}
+.leafWords span::selection {
+  background: #55aa9980;
+}
+.leafMarks {
+  pointer-events: none;
+}
+#shell.spread {
+  background: #faf9f5;
+  box-shadow: 0 6px 25px #0001;
+}
+#shell.spread:after {
+  content: "";
+  position: absolute;
+  left: 46%;
+  width: 8%;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #0001 34%,
+    #0004 49%,
+    #0005 50%,
+    #0002 53%,
+    transparent
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+.pageTurn {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  perspective: 1800px;
+  z-index: 2;
+  overflow: hidden;
+}
+.sheet {
+  position: absolute;
+  inset-block: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.sheet > div {
+  background: #fffef9;
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  box-shadow: 0 10px 24px #0004;
+}
+.sheet canvas {
+  width: 100%;
+  display: block;
+}
+.verso {
+  transform: rotateY(180deg);
+}
+.sheet > div:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0002, transparent 15%, #fff2 70%, #0001);
+}
+.guideClip {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+  contain: strict;
+}
+.guideClip .straight {
+  background: rgba(80, 176, 213, 0.085);
+  border-radius: 0;
+  height: 68px;
+  box-shadow: none;
+  border-block: 1px solid #3584a5a6;
+  pointer-events: auto;
+}
+.guideClip .straight .ticks {
+  inset: 0;
+}
+.guideClip .straight i {
+  top: 0;
+  pointer-events: none;
+  text-shadow:
+    0 0 2px #fff,
+    0 0 4px #fff;
+}
+.guideClip .straight button {
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  transform: translateX(-50%);
+  border-radius: 30px;
+  background: #f7fdffad;
+  box-shadow: 0 0 0 1px #1675a34d;
+  min-height: 32px;
+}
+.guideClip .angle {
+  font-variant-numeric: tabular-nums;
+}
+[data-theme="dark"] .guideClip .ticks i {
+  color: #d1f6ff;
+  text-shadow: 0 0 3px #000;
+  border-color: #94c8df;
+}
+@media (max-width: 500px) {
+  #tools,
+  #foot {
+    gap: 1px;
+    padding-inline: 4px;
+  }
+  #tools button,
+  #foot button {
+    min-width: 40px;
+    padding-inline: 9px;
+  }
+  #editor header {
+    padding: 3px 4px;
+  }
+  #editor header button {
+    min-width: 38px;
+    padding: 8px;
+  }
+  #title {
+    font-size: 14px;
+  }
+  #status {
+    max-width: 62px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .reading #foot button {
+    padding-inline: 6px;
+    min-width: 36px;
+  }
+  .reading #foot {
+    justify-content: safe center;
+  }
+  .guideClip .angle {
+    font-size: 11px;
+  }
+}
+#newSketch {
+  background: var(--tint);
+  color: var(--strong);
+  font-weight: 600;
+  white-space: nowrap;
+}
+#context button.active {
+  background: var(--tint);
+  color: var(--accent);
+}
+#items.tileGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(204px, 100%), 1fr));
+  gap: 14px;
+}
+#items.tileGrid .entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  align-content: start;
+}
+#items.tileGrid .entry:hover {
+  border-color: var(--accent);
+}
+.tileGrid .entry :is(.tile, .spacer, time) {
+  display: none;
+}
+.tileGrid .entry > div:nth-child(3) {
+  min-width: 0;
+  padding: 4px;
+}
+.tileGrid .entry :is(b, small) {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.tileArt {
+  grid-column: 1/-1;
+  background: var(--low);
+  border-radius: 9px;
+  white-space: pre-wrap;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  padding: 13px;
+  font: 14px/1.55 system-ui;
+  height: 138px;
+  color: var(--muted);
+}
+.tileArt canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.tileGrid .empty {
+  grid-column: 1/-1;
+}
+#live {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  background: var(--paper);
+  color: var(--text);
+  padding: 16px max(16px, calc((100% - 900px) / 2)) 25vh;
+}
+#live textarea {
+  position: static;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  background: transparent;
+  color: inherit;
+  resize: none;
+  padding: 6px;
+  border: 0;
+  outline: none;
+  font: var(--note-size, 17px)/1.6 system-ui;
+  overflow: hidden;
+}
+.tableBlock > div {
+  overflow: auto;
+}
+.tableBlock .row {
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.tableBlock button {
+  flex: none;
+}
+.tableBlock table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.tableBlock td {
+  border: 1px solid var(--line);
+  padding: 0;
+}
+.tableBlock input {
+  width: 100%;
+  min-width: 130px;
+  border: 0;
+  background: transparent;
+  padding: 12px;
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+}
+.tableBlock input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.tableBlock tr:first-child {
+  background: var(--low);
+  font-weight: 650;
+}
+dialog.actionMenu,
+dialog.confirmBox {
+  width: min(410px, 93vw);
+  max-height: 85dvh;
+  overflow: auto;
+  background: var(--paper);
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 16px;
+  border-radius: 21px;
+}
+dialog h2 {
+  overflow-wrap: anywhere;
+}
+dialog.actionMenu h3 {
+  margin: 9px 5px 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+#dialog.actionMenu > button {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  gap: 13px;
+  padding: 10px;
+  background: transparent;
+  min-height: 44px;
+  margin: 0;
+}
+#dialog.actionMenu > button:hover {
+  background: var(--low);
+}
+#dialog .danger {
+  color: #d85651;
+}
+.confirmBox h2 {
+  font-size: 18px;
+  line-height: 1.45;
+}
+.confirmBox .row {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  #library header {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  #library header button {
+    padding-inline: 7px;
+  }
+  #library #primary span {
+    display: inline;
+  }
+  #items.tileGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #items.tileGrid .entry {
+    gap: 1px;
+    padding: 6px;
+  }
+  .tileArt {
+    height: 105px;
+    font-size: 12px;
+  }
+  .tileGrid .entry button {
+    padding: 6px;
+    min-width: 32px;
+  }
+}
+
+/* Documents have their own paper and ink palette. */
+:is(
+  #md,
+  #preview,
+  #board,
+  #live,
+  .pad,
+  #parallel canvas,
+  .leaf,
+  .tileArt,
+  #ink
+) {
+  color-scheme: light;
+  --text: #202423;
+  --muted: #69706f;
+  --paper: #fff;
+  --low: #f3f4f3;
+  --line: #e4e6e5;
+  --bg: #fcfcfb;
+  --accent: #17694f;
+  --tint: #dfeee7;
+  --strong: #1d4438;
+  --shadow: #132b211c;
+  color: var(--text);
+}
+#board .node,
+.pad,
+#live textarea,
+#live input,
+#preview {
+  caret-color: #202423;
+}
+#parallel canvas,
+.tileArt:has(canvas) {
+  background: #fffef9;
+}
+#live .tableBlock button {
+  color: #202423;
+}
+.pageTurn .sheet {
+  will-change: transform;
+  filter: none;
+}
+#scroller {
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+}
+#scroller::-webkit-scrollbar {
+  display: none;
+}
+#shell {
+  overflow: hidden;
+  overflow: clip;
+  contain: layout paint;
+  margin-inline: auto;
+  flex: none;
+}
+#zoomLabel {
+  font-variant-numeric: tabular-nums;
+  min-width: 57px;
+}
+.reading #foot {
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  justify-content: safe center;
+  scrollbar-width: none;
+}
+.reading #foot > * {
+  flex-shrink: 0;
+}
+#library.books .shelves {
+  display: none;
+}
+#library.books #pathbar {
+  display: flex;
+  overflow: auto;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+#library.books #pathbar[hidden] {
+  display: none;
+}
+#nav {
+  overflow: auto;
+  min-height: 80px;
+}
+@media (max-width: 700px) {
+  .reading #foot input[type="range"] {
+    display: none;
+  }
+  .reading #foot {
+    gap: 0;
+    padding: 2px;
+  }
+  .reading #foot button {
+    padding-inline: 6px;
+    min-width: 30px;
+    font-size: 13px;
+  }
+  .reading #foot button[title="Выделить область"] {
+    display: none;
+  }
+  #mobileNav button {
+    font-size: 11px;
+    padding-inline: 0;
+  }
+  #library header h1 {
+    font-size: 21px;
+  }
+}

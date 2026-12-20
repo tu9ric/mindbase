@@ -1,0 +1,15 @@
+pass
+*.jks
+*.apk
+classes/
+dex/
+android-15/
+android-35/
+Library/
+
+.env
+*.pem
+*.key
+__pycache__/
+*.pyc
+*.sqlite3*

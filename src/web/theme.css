@@ -1,0 +1,486 @@
+:root {
+  color-scheme: light;
+  --bg: #fcfcfb;
+  --paper: #fff;
+  --low: #f3f4f3;
+  --line: #e4e6e5;
+  --text: #202423;
+  --muted: #69706f;
+  --accent: #17694f;
+  --tint: #dfeee7;
+  --strong: #1d4438;
+  --shadow: #132b211c;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #191b1d;
+  --paper: #222529;
+  --low: #292d31;
+  --line: #383e42;
+  --text: #eef0ef;
+  --muted: #a9b0b0;
+  --accent: #95d8be;
+  --tint: #28453d;
+  --strong: #a7e7cc;
+  --shadow: #0005;
+}
+body,
+#editor {
+  background: var(--bg);
+  color: var(--text);
+}
+aside,
+#tabs,
+#pathbar button,
+pre,
+#preview blockquote,
+.properties,
+.embed,
+.handle {
+  background: var(--low);
+}
+aside {
+  padding: 24px 12px;
+  width: 210px;
+  border-right: 1px solid var(--line);
+}
+.brand {
+  font: 650 23px system-ui;
+  letter-spacing: -0.7px;
+  padding: 0 10px 24px;
+}
+.brand > svg {
+  width: 34px;
+  height: 34px;
+}
+h1,
+h2 {
+  font-family: system-ui;
+  letter-spacing: -0.6px;
+  font-weight: 650;
+}
+h2 {
+  font-size: 23px;
+}
+button,
+select {
+  border-radius: 9px;
+  font-weight: 500;
+  cursor: pointer;
+}
+button svg {
+  width: 19px;
+  height: 19px;
+}
+button:hover,
+button.active,
+.on,
+.tag {
+  background: var(--tint);
+  color: var(--accent);
+}
+.green,
+.green:hover {
+  background: var(--strong);
+  color: var(--paper);
+}
+nav button,
+aside > button {
+  padding: 11px 14px;
+  gap: 12px;
+}
+#search,
+input,
+textarea,
+dialog,
+#md,
+#preview,
+select,
+.node,
+#sidepanel {
+  background: var(--paper);
+  color: var(--text);
+  border-color: var(--line);
+}
+#md,
+#preview {
+  font-size: var(--md);
+}
+#tools,
+#editor header,
+#foot,
+.entry,
+td,
+th,
+.split #preview {
+  border-color: var(--line);
+}
+#tools,
+#foot {
+  background: var(--paper);
+}
+#desk {
+  background: var(--low);
+}
+small,
+#status,
+#count,
+nav small,
+.empty {
+  color: var(--muted);
+}
+.entry:hover,
+#banner button {
+  background: var(--paper);
+}
+#banner {
+  background: var(--tint);
+}
+#preview a,
+.wiki {
+  color: var(--accent);
+}
+#preview mark {
+  color: #272413;
+  background: #f7d984;
+}
+#search {
+  border-radius: 12px;
+}
+#query {
+  background: transparent;
+}
+#library {
+  max-width: 1450px;
+  padding: 28px clamp(22px, 3.8vw, 60px);
+}
+#library header {
+  margin-bottom: 20px;
+}
+#library h1 {
+  font-size: 28px;
+}
+.books #search {
+  background: var(--low);
+  border-color: transparent;
+  gap: 0;
+  color: var(--muted);
+}
+.books #count {
+  margin: 22px 0 16px;
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: 0.65px;
+}
+.controls {
+  margin: 12px -6px 6px;
+  gap: 2px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.controls select {
+  min-width: 0;
+  background: transparent;
+  padding: 6px;
+  font-size: 14px;
+}
+.shelves {
+  gap: 7px;
+  overflow: auto;
+  scrollbar-width: none;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.shelves button {
+  font-size: 14px;
+  min-height: 34px;
+  padding: 6px 15px;
+  border-radius: 20px;
+  background: var(--low);
+}
+.shelves button.active {
+  background: var(--text);
+  color: var(--bg);
+}
+.covers.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--tile), 46%), 1fr));
+  gap: 32px clamp(16px, 2.4vw, 36px);
+  padding-bottom: 32px;
+}
+.volume {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32px;
+  gap: 12px 0;
+  align-items: start;
+  min-width: 0;
+  cursor: pointer;
+}
+.cover {
+  grid-column: 1/-1;
+  width: 100%;
+  aspect-ratio: 0.71;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 4px 8px 8px 4px;
+  background: var(--low);
+  color: var(--muted);
+  box-shadow:
+    0 1px 2px var(--shadow),
+    0 5px 12px var(--shadow);
+  transition: transform 0.18s;
+}
+.cover:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #0000001a,
+    transparent 1.8%,
+    #00000012 3%,
+    transparent 4.5%
+  );
+  border: 1px solid #0001;
+  border-radius: inherit;
+}
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  object-fit: contain;
+  background: white;
+}
+.cover b {
+  position: absolute;
+  right: 9px;
+  top: 0;
+  background: #20594b;
+  color: #ffe9ac;
+  padding: 7px 6px 10px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+}
+.volume > button {
+  padding: 5px;
+  min-height: 30px;
+  margin-top: -4px;
+  color: var(--muted);
+}
+.volume strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-weight: 570;
+  line-height: 1.35;
+  font-size: 15px;
+}
+.volume small {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+}
+.covers.list .volume {
+  display: flex;
+  padding: 13px 0;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.list .cover {
+  width: 64px;
+  flex-shrink: 0;
+}
+.list .caption {
+  flex: 1;
+}
+.covers .empty {
+  grid-column: 1/-1;
+  margin-top: 6vh;
+}
+.empty button {
+  margin: 15px auto;
+}
+.preferences h3,
+#sidepanel h3 {
+  margin: 22px 0 8px;
+  color: var(--accent);
+  font-size: 15px;
+}
+.preferences label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  min-height: 49px;
+}
+.preferences select {
+  background: var(--low);
+  font-size: 14px;
+  min-height: 32px;
+  padding: 5px 8px;
+  max-width: 50%;
+}
+.preferences input {
+  width: 20px;
+  height: 20px;
+  accent-color: #278363;
+}
+.done {
+  position: sticky;
+  bottom: -24px;
+  padding: 12px 0;
+  background: var(--paper);
+}
+#sidepanel {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: min(355px, 92%);
+  z-index: 4;
+  padding: 12px 16px;
+  box-shadow: 4px 4px 20px var(--shadow);
+  overflow: auto;
+  border-right: 1px solid var(--line);
+}
+#sidepanel > .row:first-child {
+  position: sticky;
+  top: -12px;
+  background: var(--paper);
+  justify-content: space-between;
+  padding: 8px 0;
+  gap: 2px;
+}
+#sidepanel input {
+  flex: 1;
+}
+#sidepanel > div:not(.row) button {
+  width: 100%;
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+  justify-content: flex-start;
+  border-bottom: 1px solid var(--line);
+  padding: 13px 8px;
+  font-size: 14px;
+}
+#sidepanel small {
+  display: block;
+  margin: 10px 0;
+}
+#editor.focus > header,
+#editor.focus > #tools,
+#editor.focus > #tabs,
+#editor.focus > #foot {
+  display: none;
+}
+.reading #foot input[type="range"] {
+  width: clamp(75px, 20vw, 300px);
+}
+.reading #tools {
+  justify-content: safe center;
+}
+
+[data-theme="dark"] dialog .graph {
+  background: #242827;
+}
+[data-theme="dark"] dialog .graph text {
+  fill: #dfede6;
+}
+@media (hover: hover) {
+  .volume:hover .cover {
+    transform: translateY(-3px);
+  }
+}
+@media (max-width: 850px) {
+  #library {
+    padding: 18px 22px;
+  }
+  #library header {
+    margin-bottom: 16px;
+  }
+  #library h1 {
+    font-size: 24px;
+  }
+  .covers.grid {
+    gap: 26px 22px;
+  }
+}
+@media (max-width: 520px) {
+  #library {
+    padding: 14px;
+  }
+  #library h1 {
+    font-size: 20px;
+  }
+  .covers.grid {
+    gap: 22px 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .controls button {
+    padding: 8px;
+  }
+  .controls select {
+    max-width: 43%;
+  }
+  .volume strong {
+    font-size: 14px;
+  }
+  #library header button {
+    padding: 8px;
+  }
+  .shelves button {
+    font-size: 13px;
+  }
+  .reading #foot input {
+    display: none;
+  }
+  .preferences label {
+    font-size: 14px;
+  }
+}
+#editor.parallel {
+  padding-right: 50%;
+  position: relative;
+}
+#parallel {
+  position: absolute;
+  inset: 0 0 0 50%;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--line);
+  background: var(--paper);
+}
+#parallel header {
+  justify-content: space-between;
+}
+#parallel b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#parallel > div {
+  flex: 1;
+  overflow: auto;
+}
+#parallel canvas {
+  width: 100%;
+  height: auto;
+}
+
+#editor.parallel #foot input[type="range"] {
+  display: none;
+}
+@media (max-width: 700px) {
+  #editor.parallel {
+    padding: 0 0 50dvh;
+  }
+  #parallel {
+    inset: 50% 0 0 0;
+    border-top: 1px solid var(--line);
+  }
+}
